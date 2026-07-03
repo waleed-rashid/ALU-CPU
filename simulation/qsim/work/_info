@@ -1,0 +1,165 @@
+m255
+K3
+13
+cModel Technology
+Z0 dC:\Users\budhv\Documents\TMU\4th Semester\COE 328\Lab 6\simulation\qsim
+vALU
+Z1 !s100 iRUQZ1WMJHAdiOa9Hfm]^1
+Z2 IIV^0ND@2WO3f331Y_h_3S0
+Z3 VJRhcRKPLVmJnAP<^n[moh3
+Z4 dC:\Users\budhv\Documents\TMU\4th Semester\COE 328\Lab 6 - Problem 2\simulation\qsim
+Z5 w1730758536
+Z6 8CPU.vo
+Z7 FCPU.vo
+L0 31
+Z8 OV;L;10.1d;51
+r1
+31
+Z9 !s90 -work|work|CPU.vo|
+Z10 o-work work -O0
+Z11 n@a@l@u
+Z12 !s108 1730758537.299000
+Z13 !s107 CPU.vo|
+!i10b 1
+!s85 0
+!s101 -O0
+vALU_vlg_check_tst
+Z14 !s100 :aHhOIe1Qm3cZQFUE2g9c2
+Z15 I;iBSN0oDBfc]Q>F[4lPZO1
+Z16 V3nRGhil2=M?@D8]^oG]>Q0
+R4
+R5
+Z17 8CPU.vt
+Z18 FCPU.vt
+L0 65
+R8
+r1
+31
+Z19 !s108 1730758537.341000
+Z20 !s107 CPU.vt|
+Z21 !s90 -work|work|CPU.vt|
+R10
+Z22 n@a@l@u_vlg_check_tst
+!i10b 1
+!s85 0
+!s101 -O0
+vALU_vlg_sample_tst
+Z23 !s100 iQ<gdNFT:]QioF=;cm>mm3
+Z24 I9g6YKH<T8c<M5CAUcg[JB2
+Z25 V6F7m?L]Oc8Q_zz=z4NjKX0
+R4
+R5
+R17
+R18
+L0 29
+R8
+r1
+31
+R19
+R20
+R21
+R10
+Z26 n@a@l@u_vlg_sample_tst
+!i10b 1
+!s85 0
+!s101 -O0
+vALU_vlg_vec_tst
+Z27 !s100 1aGeA4?K3^g8cFVUz[gV>1
+Z28 I7?LA^2nNHW[?BFi8GZzB50
+Z29 V>bFnnU[^IecCM5^<l3;]W0
+R4
+R5
+R17
+R18
+Z30 L0 298
+R8
+r1
+31
+R19
+R20
+R21
+R10
+Z31 n@a@l@u_vlg_vec_tst
+!i10b 1
+!s85 0
+!s101 -O0
+vCPU
+Z32 IiY[hABERjPm>GccPijBlB0
+Z33 VQC2=k0^QQbh1GHmi97Ph>1
+Z34 dC:\Users\budhv\Documents\TMU\4th Semester\COE 328\Lab 6 - Problem 3\simulation\qsim
+Z35 w1730762636
+R6
+R7
+L0 31
+R8
+r1
+31
+R9
+R10
+Z36 n@c@p@u
+!i10b 1
+Z37 !s100 >9CahF3bUHci^?DhUXMNA1
+!s85 0
+Z38 !s108 1730762636.556000
+R13
+!s101 -O0
+vCPU_vlg_check_tst
+!i10b 1
+Z39 !s100 f[P;7UjT[^L`KT0]o6V[j2
+Z40 IB>:oP4F5;cJ;fWXXYljnc3
+Z41 VWWg@4M<0W2nBG=?N3`JSC3
+R34
+Z42 w1730762635
+R17
+R18
+L0 73
+R8
+r1
+!s85 0
+31
+Z43 !s108 1730762636.603000
+Z44 !s107 CPU.vt|
+R21
+!s101 -O0
+R10
+Z45 n@c@p@u_vlg_check_tst
+vCPU_vlg_sample_tst
+!i10b 1
+Z46 !s100 RIa><OViDWg7D`WFoaKID1
+Z47 I1V>0`8VCLj>LNfWD5CWQG0
+Z48 VYiNdz61=>FP<2I6WzgM@K2
+R34
+R42
+R17
+R18
+L0 29
+R8
+r1
+!s85 0
+31
+R43
+R44
+R21
+!s101 -O0
+R10
+Z49 n@c@p@u_vlg_sample_tst
+vCPU_vlg_vec_tst
+!i10b 1
+Z50 !s100 0A27664XXFb9QIHUG0QD?2
+Z51 IOlLO[;AZEfdVV^cfHOiC03
+Z52 VJGhMb3eOK0GJGjGadCX2W1
+R34
+R42
+R17
+R18
+Z53 L0 980
+R8
+r1
+!s85 0
+31
+R43
+R44
+R21
+!s101 -O0
+R10
+Z54 n@c@p@u_vlg_vec_tst

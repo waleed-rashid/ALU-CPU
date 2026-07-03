@@ -1,0 +1,1387 @@
+// Copyright (C) 1991-2013 Altera Corporation
+// Your use of Altera Corporation's design tools, logic functions 
+// and other software and tools, and its AMPP partner logic 
+// functions, and any output files from any of the foregoing 
+// (including device programming or simulation files), and any 
+// associated documentation or information are expressly subject 
+// to the terms and conditions of the Altera Program License 
+// Subscription Agreement, Altera MegaCore Function License 
+// Agreement, or other applicable license agreement, including, 
+// without limitation, that your use is for the sole purpose of 
+// programming logic devices manufactured by Altera and sold by 
+// Altera or its authorized distributors.  Please refer to the 
+// applicable agreement for further details.
+
+// *****************************************************************************
+// This file contains a Verilog test bench with test vectors .The test vectors  
+// are exported from a vector file in the Quartus Waveform Editor and apply to  
+// the top level entity of the current Quartus project .The user can use this   
+// testbench to simulate his design using a third-party simulation tool .       
+// *****************************************************************************
+// Generated on "11/15/2024 14:15:38"
+                                                                        
+// Verilog Self-Checking Test Bench (with test vectors) for design :    CPU
+// 
+// Simulation tool : 3rd Party
+// 
+
+`timescale 1 ps/ 1 ps
+module CPU_vlg_sample_tst(
+	A,
+	B,
+	Clock,
+	Data_In,
+	Enable_Decoder,
+	FSM_Reset,
+	Reset_AB,
+	Reset_C,
+	sampler_tx
+);
+input [7:0] A;
+input [7:0] B;
+input  Clock;
+input  Data_In;
+input  Enable_Decoder;
+input  FSM_Reset;
+input  Reset_AB;
+input  Reset_C;
+output sampler_tx;
+
+reg sample;
+time current_time;
+always @(A or B or Clock or Data_In or Enable_Decoder or FSM_Reset or Reset_AB or Reset_C)
+                                                                                
+begin                                                 
+ if ($realtime > 0)                                   
+ begin                                                
+	if ($realtime == 0 || $realtime != current_time)  
+	begin									          
+		if (sample === 1'bx)                          
+			sample = 0;                               
+		else                                          
+			sample = ~sample;                         
+	end										          
+	current_time = $realtime;					      
+ end                                                  
+end                                                   
+
+assign sampler_tx = sample;
+endmodule
+
+module CPU_vlg_check_tst (
+	Clock_Check,
+	First_Four,
+	First_Sign,
+	Reset_AB_Check,
+	Reset_C_Check,
+	Reset_FSM_Check,
+	Second_Four,
+	Second_Sign,
+	Student_ID,
+	StudentID_Check,
+	sampler_rx
+);
+input  Clock_Check;
+input [0:6] First_Four;
+input [0:6] First_Sign;
+input  Reset_AB_Check;
+input  Reset_C_Check;
+input  Reset_FSM_Check;
+input [0:6] Second_Four;
+input [0:6] Second_Sign;
+input [0:6] Student_ID;
+input [0:6] StudentID_Check;
+input sampler_rx;
+
+reg  Clock_Check_expected;
+reg [0:6] First_Four_expected;
+reg [0:6] First_Sign_expected;
+reg  Reset_AB_Check_expected;
+reg  Reset_C_Check_expected;
+reg  Reset_FSM_Check_expected;
+reg [0:6] Second_Four_expected;
+reg [0:6] Second_Sign_expected;
+reg [0:6] Student_ID_expected;
+reg [0:6] StudentID_Check_expected;
+
+reg  Clock_Check_prev;
+reg [0:6] First_Four_prev;
+reg [0:6] First_Sign_prev;
+reg  Reset_AB_Check_prev;
+reg  Reset_C_Check_prev;
+reg  Reset_FSM_Check_prev;
+reg [0:6] Second_Four_prev;
+reg [0:6] Second_Sign_prev;
+reg [0:6] Student_ID_prev;
+reg [0:6] StudentID_Check_prev;
+
+reg [0:6] First_Four_expected_prev;
+reg [0:6] First_Sign_expected_prev;
+reg [0:6] Second_Four_expected_prev;
+reg [0:6] Second_Sign_expected_prev;
+reg [0:6] Student_ID_expected_prev;
+reg [0:6] StudentID_Check_expected_prev;
+
+reg [0:6] last_First_Four_exp;
+reg [0:6] last_First_Sign_exp;
+reg [0:6] last_Second_Four_exp;
+reg [0:6] last_Second_Sign_exp;
+reg [0:6] last_Student_ID_exp;
+reg [0:6] last_StudentID_Check_exp;
+
+reg trigger;
+
+integer i;
+integer nummismatches;
+
+reg [1:10] on_first_change ;
+
+
+initial
+begin
+trigger = 0;
+i = 0;
+nummismatches = 0;
+on_first_change = 10'b1;
+end
+
+// update real /o prevs
+
+always @(trigger)
+begin
+	Clock_Check_prev = Clock_Check;
+	First_Four_prev = First_Four;
+	First_Sign_prev = First_Sign;
+	Reset_AB_Check_prev = Reset_AB_Check;
+	Reset_C_Check_prev = Reset_C_Check;
+	Reset_FSM_Check_prev = Reset_FSM_Check;
+	Second_Four_prev = Second_Four;
+	Second_Sign_prev = Second_Sign;
+	Student_ID_prev = Student_ID;
+	StudentID_Check_prev = StudentID_Check;
+end
+
+// update expected /o prevs
+
+always @(trigger)
+begin
+	First_Four_expected_prev = First_Four_expected;
+	First_Sign_expected_prev = First_Sign_expected;
+	Second_Four_expected_prev = Second_Four_expected;
+	Second_Sign_expected_prev = Second_Sign_expected;
+	Student_ID_expected_prev = Student_ID_expected;
+	StudentID_Check_expected_prev = StudentID_Check_expected;
+end
+
+
+// expected Student_ID[ 6 ]
+initial
+begin
+	Student_ID_expected[6] = 1'bX;
+	Student_ID_expected[6] = #199000 1'b0;
+end 
+// expected Student_ID[ 5 ]
+initial
+begin
+	Student_ID_expected[5] = 1'bX;
+	Student_ID_expected[5] = #199000 1'b0;
+end 
+// expected Student_ID[ 4 ]
+initial
+begin
+	Student_ID_expected[4] = 1'bX;
+	Student_ID_expected[4] = #199000 1'b0;
+end 
+// expected Student_ID[ 3 ]
+initial
+begin
+	Student_ID_expected[3] = 1'bX;
+	Student_ID_expected[3] = #199000 1'b0;
+end 
+// expected Student_ID[ 2 ]
+initial
+begin
+	Student_ID_expected[2] = 1'bX;
+	Student_ID_expected[2] = #199000 1'b0;
+end 
+// expected Student_ID[ 1 ]
+initial
+begin
+	Student_ID_expected[1] = 1'bX;
+	Student_ID_expected[1] = #199000 1'b0;
+end 
+// expected Student_ID[ 0 ]
+initial
+begin
+	Student_ID_expected[0] = 1'bX;
+	Student_ID_expected[0] = #199000 1'b0;
+end 
+// expected First_Sign[ 6 ]
+initial
+begin
+	First_Sign_expected[6] = 1'bX;
+	First_Sign_expected[6] = #199000 1'b0;
+end 
+// expected First_Sign[ 5 ]
+initial
+begin
+	First_Sign_expected[5] = 1'bX;
+	First_Sign_expected[5] = #199000 1'b0;
+end 
+// expected First_Sign[ 4 ]
+initial
+begin
+	First_Sign_expected[4] = 1'bX;
+	First_Sign_expected[4] = #199000 1'b0;
+end 
+// expected First_Sign[ 3 ]
+initial
+begin
+	First_Sign_expected[3] = 1'bX;
+	First_Sign_expected[3] = #199000 1'b0;
+end 
+// expected First_Sign[ 2 ]
+initial
+begin
+	First_Sign_expected[2] = 1'bX;
+	First_Sign_expected[2] = #199000 1'b0;
+end 
+// expected First_Sign[ 1 ]
+initial
+begin
+	First_Sign_expected[1] = 1'bX;
+	First_Sign_expected[1] = #199000 1'b0;
+end 
+// expected First_Sign[ 0 ]
+initial
+begin
+	First_Sign_expected[0] = 1'bX;
+	First_Sign_expected[0] = #199000 1'b0;
+end 
+// expected First_Four[ 6 ]
+initial
+begin
+	First_Four_expected[6] = 1'bX;
+	First_Four_expected[6] = #199000 1'b0;
+end 
+// expected First_Four[ 5 ]
+initial
+begin
+	First_Four_expected[5] = 1'bX;
+	First_Four_expected[5] = #199000 1'b0;
+end 
+// expected First_Four[ 4 ]
+initial
+begin
+	First_Four_expected[4] = 1'bX;
+	First_Four_expected[4] = #199000 1'b0;
+end 
+// expected First_Four[ 3 ]
+initial
+begin
+	First_Four_expected[3] = 1'bX;
+	First_Four_expected[3] = #199000 1'b0;
+end 
+// expected First_Four[ 2 ]
+initial
+begin
+	First_Four_expected[2] = 1'bX;
+	First_Four_expected[2] = #199000 1'b0;
+end 
+// expected First_Four[ 1 ]
+initial
+begin
+	First_Four_expected[1] = 1'bX;
+	First_Four_expected[1] = #199000 1'b0;
+end 
+// expected First_Four[ 0 ]
+initial
+begin
+	First_Four_expected[0] = 1'bX;
+	First_Four_expected[0] = #199000 1'b0;
+end 
+// expected Second_Sign[ 6 ]
+initial
+begin
+	Second_Sign_expected[6] = 1'bX;
+	Second_Sign_expected[6] = #199000 1'b0;
+end 
+// expected Second_Sign[ 5 ]
+initial
+begin
+	Second_Sign_expected[5] = 1'bX;
+	Second_Sign_expected[5] = #199000 1'b0;
+end 
+// expected Second_Sign[ 4 ]
+initial
+begin
+	Second_Sign_expected[4] = 1'bX;
+	Second_Sign_expected[4] = #199000 1'b0;
+end 
+// expected Second_Sign[ 3 ]
+initial
+begin
+	Second_Sign_expected[3] = 1'bX;
+	Second_Sign_expected[3] = #199000 1'b0;
+end 
+// expected Second_Sign[ 2 ]
+initial
+begin
+	Second_Sign_expected[2] = 1'bX;
+	Second_Sign_expected[2] = #199000 1'b0;
+end 
+// expected Second_Sign[ 1 ]
+initial
+begin
+	Second_Sign_expected[1] = 1'bX;
+	Second_Sign_expected[1] = #199000 1'b0;
+end 
+// expected Second_Sign[ 0 ]
+initial
+begin
+	Second_Sign_expected[0] = 1'bX;
+	Second_Sign_expected[0] = #199000 1'b0;
+end 
+// expected Second_Four[ 6 ]
+initial
+begin
+	Second_Four_expected[6] = 1'bX;
+	Second_Four_expected[6] = #199000 1'b0;
+end 
+// expected Second_Four[ 5 ]
+initial
+begin
+	Second_Four_expected[5] = 1'bX;
+	Second_Four_expected[5] = #199000 1'b0;
+end 
+// expected Second_Four[ 4 ]
+initial
+begin
+	Second_Four_expected[4] = 1'bX;
+	Second_Four_expected[4] = #199000 1'b0;
+end 
+// expected Second_Four[ 3 ]
+initial
+begin
+	Second_Four_expected[3] = 1'bX;
+	Second_Four_expected[3] = #199000 1'b0;
+end 
+// expected Second_Four[ 2 ]
+initial
+begin
+	Second_Four_expected[2] = 1'bX;
+	Second_Four_expected[2] = #199000 1'b0;
+end 
+// expected Second_Four[ 1 ]
+initial
+begin
+	Second_Four_expected[1] = 1'bX;
+	Second_Four_expected[1] = #199000 1'b0;
+end 
+// expected Second_Four[ 0 ]
+initial
+begin
+	Second_Four_expected[0] = 1'bX;
+	Second_Four_expected[0] = #199000 1'b0;
+end 
+// expected StudentID_Check[ 6 ]
+initial
+begin
+	StudentID_Check_expected[6] = 1'bX;
+end 
+// expected StudentID_Check[ 5 ]
+initial
+begin
+	StudentID_Check_expected[5] = 1'bX;
+end 
+// expected StudentID_Check[ 4 ]
+initial
+begin
+	StudentID_Check_expected[4] = 1'bX;
+end 
+// expected StudentID_Check[ 3 ]
+initial
+begin
+	StudentID_Check_expected[3] = 1'bX;
+end 
+// expected StudentID_Check[ 2 ]
+initial
+begin
+	StudentID_Check_expected[2] = 1'bX;
+end 
+// expected StudentID_Check[ 1 ]
+initial
+begin
+	StudentID_Check_expected[1] = 1'bX;
+end 
+// expected StudentID_Check[ 0 ]
+initial
+begin
+	StudentID_Check_expected[0] = 1'bX;
+end 
+// generate trigger
+always @(Clock_Check_expected or Clock_Check or First_Four_expected or First_Four or First_Sign_expected or First_Sign or Reset_AB_Check_expected or Reset_AB_Check or Reset_C_Check_expected or Reset_C_Check or Reset_FSM_Check_expected or Reset_FSM_Check or Second_Four_expected or Second_Four or Second_Sign_expected or Second_Sign or Student_ID_expected or Student_ID or StudentID_Check_expected or StudentID_Check)
+begin
+	trigger <= ~trigger;
+end
+
+always @(posedge sampler_rx or negedge sampler_rx)
+begin
+`ifdef debug_tbench
+	$display("Scanning pattern %d @time = %t",i,$realtime );
+	i = i + 1;
+	$display("| expected Clock_Check = %b | expected First_Four = %b | expected First_Sign = %b | expected Reset_AB_Check = %b | expected Reset_C_Check = %b | expected Reset_FSM_Check = %b | expected Second_Four = %b | expected Second_Sign = %b | expected Student_ID = %b | expected StudentID_Check = %b | ",Clock_Check_expected_prev,First_Four_expected_prev,First_Sign_expected_prev,Reset_AB_Check_expected_prev,Reset_C_Check_expected_prev,Reset_FSM_Check_expected_prev,Second_Four_expected_prev,Second_Sign_expected_prev,Student_ID_expected_prev,StudentID_Check_expected_prev);
+	$display("| real Clock_Check = %b | real First_Four = %b | real First_Sign = %b | real Reset_AB_Check = %b | real Reset_C_Check = %b | real Reset_FSM_Check = %b | real Second_Four = %b | real Second_Sign = %b | real Student_ID = %b | real StudentID_Check = %b | ",Clock_Check_prev,First_Four_prev,First_Sign_prev,Reset_AB_Check_prev,Reset_C_Check_prev,Reset_FSM_Check_prev,Second_Four_prev,Second_Sign_prev,Student_ID_prev,StudentID_Check_prev);
+`endif
+	if (
+		( First_Four_expected_prev[0] !== 1'bx ) && ( First_Four_prev[0] !== First_Four_expected_prev[0] )
+		&& ((First_Four_expected_prev[0] !== last_First_Four_exp[0]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[0] = First_Four_expected_prev[0];
+	end
+	if (
+		( First_Four_expected_prev[1] !== 1'bx ) && ( First_Four_prev[1] !== First_Four_expected_prev[1] )
+		&& ((First_Four_expected_prev[1] !== last_First_Four_exp[1]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[1] = First_Four_expected_prev[1];
+	end
+	if (
+		( First_Four_expected_prev[2] !== 1'bx ) && ( First_Four_prev[2] !== First_Four_expected_prev[2] )
+		&& ((First_Four_expected_prev[2] !== last_First_Four_exp[2]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[2] = First_Four_expected_prev[2];
+	end
+	if (
+		( First_Four_expected_prev[3] !== 1'bx ) && ( First_Four_prev[3] !== First_Four_expected_prev[3] )
+		&& ((First_Four_expected_prev[3] !== last_First_Four_exp[3]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[3] = First_Four_expected_prev[3];
+	end
+	if (
+		( First_Four_expected_prev[4] !== 1'bx ) && ( First_Four_prev[4] !== First_Four_expected_prev[4] )
+		&& ((First_Four_expected_prev[4] !== last_First_Four_exp[4]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[4] = First_Four_expected_prev[4];
+	end
+	if (
+		( First_Four_expected_prev[5] !== 1'bx ) && ( First_Four_prev[5] !== First_Four_expected_prev[5] )
+		&& ((First_Four_expected_prev[5] !== last_First_Four_exp[5]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[5] = First_Four_expected_prev[5];
+	end
+	if (
+		( First_Four_expected_prev[6] !== 1'bx ) && ( First_Four_prev[6] !== First_Four_expected_prev[6] )
+		&& ((First_Four_expected_prev[6] !== last_First_Four_exp[6]) ||
+			on_first_change[2])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Four[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Four_expected_prev);
+		$display ("     Real value = %b", First_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[2] = 1'b0;
+		last_First_Four_exp[6] = First_Four_expected_prev[6];
+	end
+	if (
+		( First_Sign_expected_prev[0] !== 1'bx ) && ( First_Sign_prev[0] !== First_Sign_expected_prev[0] )
+		&& ((First_Sign_expected_prev[0] !== last_First_Sign_exp[0]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[0] = First_Sign_expected_prev[0];
+	end
+	if (
+		( First_Sign_expected_prev[1] !== 1'bx ) && ( First_Sign_prev[1] !== First_Sign_expected_prev[1] )
+		&& ((First_Sign_expected_prev[1] !== last_First_Sign_exp[1]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[1] = First_Sign_expected_prev[1];
+	end
+	if (
+		( First_Sign_expected_prev[2] !== 1'bx ) && ( First_Sign_prev[2] !== First_Sign_expected_prev[2] )
+		&& ((First_Sign_expected_prev[2] !== last_First_Sign_exp[2]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[2] = First_Sign_expected_prev[2];
+	end
+	if (
+		( First_Sign_expected_prev[3] !== 1'bx ) && ( First_Sign_prev[3] !== First_Sign_expected_prev[3] )
+		&& ((First_Sign_expected_prev[3] !== last_First_Sign_exp[3]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[3] = First_Sign_expected_prev[3];
+	end
+	if (
+		( First_Sign_expected_prev[4] !== 1'bx ) && ( First_Sign_prev[4] !== First_Sign_expected_prev[4] )
+		&& ((First_Sign_expected_prev[4] !== last_First_Sign_exp[4]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[4] = First_Sign_expected_prev[4];
+	end
+	if (
+		( First_Sign_expected_prev[5] !== 1'bx ) && ( First_Sign_prev[5] !== First_Sign_expected_prev[5] )
+		&& ((First_Sign_expected_prev[5] !== last_First_Sign_exp[5]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[5] = First_Sign_expected_prev[5];
+	end
+	if (
+		( First_Sign_expected_prev[6] !== 1'bx ) && ( First_Sign_prev[6] !== First_Sign_expected_prev[6] )
+		&& ((First_Sign_expected_prev[6] !== last_First_Sign_exp[6]) ||
+			on_first_change[3])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port First_Sign[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", First_Sign_expected_prev);
+		$display ("     Real value = %b", First_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[3] = 1'b0;
+		last_First_Sign_exp[6] = First_Sign_expected_prev[6];
+	end
+	if (
+		( Second_Four_expected_prev[0] !== 1'bx ) && ( Second_Four_prev[0] !== Second_Four_expected_prev[0] )
+		&& ((Second_Four_expected_prev[0] !== last_Second_Four_exp[0]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[0] = Second_Four_expected_prev[0];
+	end
+	if (
+		( Second_Four_expected_prev[1] !== 1'bx ) && ( Second_Four_prev[1] !== Second_Four_expected_prev[1] )
+		&& ((Second_Four_expected_prev[1] !== last_Second_Four_exp[1]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[1] = Second_Four_expected_prev[1];
+	end
+	if (
+		( Second_Four_expected_prev[2] !== 1'bx ) && ( Second_Four_prev[2] !== Second_Four_expected_prev[2] )
+		&& ((Second_Four_expected_prev[2] !== last_Second_Four_exp[2]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[2] = Second_Four_expected_prev[2];
+	end
+	if (
+		( Second_Four_expected_prev[3] !== 1'bx ) && ( Second_Four_prev[3] !== Second_Four_expected_prev[3] )
+		&& ((Second_Four_expected_prev[3] !== last_Second_Four_exp[3]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[3] = Second_Four_expected_prev[3];
+	end
+	if (
+		( Second_Four_expected_prev[4] !== 1'bx ) && ( Second_Four_prev[4] !== Second_Four_expected_prev[4] )
+		&& ((Second_Four_expected_prev[4] !== last_Second_Four_exp[4]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[4] = Second_Four_expected_prev[4];
+	end
+	if (
+		( Second_Four_expected_prev[5] !== 1'bx ) && ( Second_Four_prev[5] !== Second_Four_expected_prev[5] )
+		&& ((Second_Four_expected_prev[5] !== last_Second_Four_exp[5]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[5] = Second_Four_expected_prev[5];
+	end
+	if (
+		( Second_Four_expected_prev[6] !== 1'bx ) && ( Second_Four_prev[6] !== Second_Four_expected_prev[6] )
+		&& ((Second_Four_expected_prev[6] !== last_Second_Four_exp[6]) ||
+			on_first_change[7])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Four[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Four_expected_prev);
+		$display ("     Real value = %b", Second_Four_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[7] = 1'b0;
+		last_Second_Four_exp[6] = Second_Four_expected_prev[6];
+	end
+	if (
+		( Second_Sign_expected_prev[0] !== 1'bx ) && ( Second_Sign_prev[0] !== Second_Sign_expected_prev[0] )
+		&& ((Second_Sign_expected_prev[0] !== last_Second_Sign_exp[0]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[0] = Second_Sign_expected_prev[0];
+	end
+	if (
+		( Second_Sign_expected_prev[1] !== 1'bx ) && ( Second_Sign_prev[1] !== Second_Sign_expected_prev[1] )
+		&& ((Second_Sign_expected_prev[1] !== last_Second_Sign_exp[1]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[1] = Second_Sign_expected_prev[1];
+	end
+	if (
+		( Second_Sign_expected_prev[2] !== 1'bx ) && ( Second_Sign_prev[2] !== Second_Sign_expected_prev[2] )
+		&& ((Second_Sign_expected_prev[2] !== last_Second_Sign_exp[2]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[2] = Second_Sign_expected_prev[2];
+	end
+	if (
+		( Second_Sign_expected_prev[3] !== 1'bx ) && ( Second_Sign_prev[3] !== Second_Sign_expected_prev[3] )
+		&& ((Second_Sign_expected_prev[3] !== last_Second_Sign_exp[3]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[3] = Second_Sign_expected_prev[3];
+	end
+	if (
+		( Second_Sign_expected_prev[4] !== 1'bx ) && ( Second_Sign_prev[4] !== Second_Sign_expected_prev[4] )
+		&& ((Second_Sign_expected_prev[4] !== last_Second_Sign_exp[4]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[4] = Second_Sign_expected_prev[4];
+	end
+	if (
+		( Second_Sign_expected_prev[5] !== 1'bx ) && ( Second_Sign_prev[5] !== Second_Sign_expected_prev[5] )
+		&& ((Second_Sign_expected_prev[5] !== last_Second_Sign_exp[5]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[5] = Second_Sign_expected_prev[5];
+	end
+	if (
+		( Second_Sign_expected_prev[6] !== 1'bx ) && ( Second_Sign_prev[6] !== Second_Sign_expected_prev[6] )
+		&& ((Second_Sign_expected_prev[6] !== last_Second_Sign_exp[6]) ||
+			on_first_change[8])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Second_Sign[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Second_Sign_expected_prev);
+		$display ("     Real value = %b", Second_Sign_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[8] = 1'b0;
+		last_Second_Sign_exp[6] = Second_Sign_expected_prev[6];
+	end
+	if (
+		( Student_ID_expected_prev[0] !== 1'bx ) && ( Student_ID_prev[0] !== Student_ID_expected_prev[0] )
+		&& ((Student_ID_expected_prev[0] !== last_Student_ID_exp[0]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[0] = Student_ID_expected_prev[0];
+	end
+	if (
+		( Student_ID_expected_prev[1] !== 1'bx ) && ( Student_ID_prev[1] !== Student_ID_expected_prev[1] )
+		&& ((Student_ID_expected_prev[1] !== last_Student_ID_exp[1]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[1] = Student_ID_expected_prev[1];
+	end
+	if (
+		( Student_ID_expected_prev[2] !== 1'bx ) && ( Student_ID_prev[2] !== Student_ID_expected_prev[2] )
+		&& ((Student_ID_expected_prev[2] !== last_Student_ID_exp[2]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[2] = Student_ID_expected_prev[2];
+	end
+	if (
+		( Student_ID_expected_prev[3] !== 1'bx ) && ( Student_ID_prev[3] !== Student_ID_expected_prev[3] )
+		&& ((Student_ID_expected_prev[3] !== last_Student_ID_exp[3]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[3] = Student_ID_expected_prev[3];
+	end
+	if (
+		( Student_ID_expected_prev[4] !== 1'bx ) && ( Student_ID_prev[4] !== Student_ID_expected_prev[4] )
+		&& ((Student_ID_expected_prev[4] !== last_Student_ID_exp[4]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[4] = Student_ID_expected_prev[4];
+	end
+	if (
+		( Student_ID_expected_prev[5] !== 1'bx ) && ( Student_ID_prev[5] !== Student_ID_expected_prev[5] )
+		&& ((Student_ID_expected_prev[5] !== last_Student_ID_exp[5]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[5] = Student_ID_expected_prev[5];
+	end
+	if (
+		( Student_ID_expected_prev[6] !== 1'bx ) && ( Student_ID_prev[6] !== Student_ID_expected_prev[6] )
+		&& ((Student_ID_expected_prev[6] !== last_Student_ID_exp[6]) ||
+			on_first_change[9])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port Student_ID[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", Student_ID_expected_prev);
+		$display ("     Real value = %b", Student_ID_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[9] = 1'b0;
+		last_Student_ID_exp[6] = Student_ID_expected_prev[6];
+	end
+	if (
+		( StudentID_Check_expected_prev[0] !== 1'bx ) && ( StudentID_Check_prev[0] !== StudentID_Check_expected_prev[0] )
+		&& ((StudentID_Check_expected_prev[0] !== last_StudentID_Check_exp[0]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[0] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[0] = StudentID_Check_expected_prev[0];
+	end
+	if (
+		( StudentID_Check_expected_prev[1] !== 1'bx ) && ( StudentID_Check_prev[1] !== StudentID_Check_expected_prev[1] )
+		&& ((StudentID_Check_expected_prev[1] !== last_StudentID_Check_exp[1]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[1] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[1] = StudentID_Check_expected_prev[1];
+	end
+	if (
+		( StudentID_Check_expected_prev[2] !== 1'bx ) && ( StudentID_Check_prev[2] !== StudentID_Check_expected_prev[2] )
+		&& ((StudentID_Check_expected_prev[2] !== last_StudentID_Check_exp[2]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[2] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[2] = StudentID_Check_expected_prev[2];
+	end
+	if (
+		( StudentID_Check_expected_prev[3] !== 1'bx ) && ( StudentID_Check_prev[3] !== StudentID_Check_expected_prev[3] )
+		&& ((StudentID_Check_expected_prev[3] !== last_StudentID_Check_exp[3]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[3] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[3] = StudentID_Check_expected_prev[3];
+	end
+	if (
+		( StudentID_Check_expected_prev[4] !== 1'bx ) && ( StudentID_Check_prev[4] !== StudentID_Check_expected_prev[4] )
+		&& ((StudentID_Check_expected_prev[4] !== last_StudentID_Check_exp[4]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[4] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[4] = StudentID_Check_expected_prev[4];
+	end
+	if (
+		( StudentID_Check_expected_prev[5] !== 1'bx ) && ( StudentID_Check_prev[5] !== StudentID_Check_expected_prev[5] )
+		&& ((StudentID_Check_expected_prev[5] !== last_StudentID_Check_exp[5]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[5] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[5] = StudentID_Check_expected_prev[5];
+	end
+	if (
+		( StudentID_Check_expected_prev[6] !== 1'bx ) && ( StudentID_Check_prev[6] !== StudentID_Check_expected_prev[6] )
+		&& ((StudentID_Check_expected_prev[6] !== last_StudentID_Check_exp[6]) ||
+			on_first_change[10])
+	)
+	begin
+		$display ("ERROR! Vector Mismatch for output port StudentID_Check[6] :: @time = %t",  $realtime);
+		$display ("     Expected value = %b", StudentID_Check_expected_prev);
+		$display ("     Real value = %b", StudentID_Check_prev);
+		nummismatches = nummismatches + 1;
+		on_first_change[10] = 1'b0;
+		last_StudentID_Check_exp[6] = StudentID_Check_expected_prev[6];
+	end
+
+	trigger <= ~trigger;
+end
+initial 
+
+begin 
+$timeformat(-12,3," ps",6);
+#660000;
+if (nummismatches > 0)
+	$display ("%d mismatched vectors : Simulation failed !",nummismatches);
+else
+	$display ("Simulation passed !");
+$finish;
+end 
+endmodule
+
+module CPU_vlg_vec_tst();
+// constants                                           
+// general purpose registers
+reg [7:0] A;
+reg [7:0] B;
+reg Clock;
+reg Data_In;
+reg Enable_Decoder;
+reg FSM_Reset;
+reg Reset_AB;
+reg Reset_C;
+// wires                                               
+wire Clock_Check;
+wire [0:6] First_Four;
+wire [0:6] First_Sign;
+wire Reset_AB_Check;
+wire Reset_C_Check;
+wire Reset_FSM_Check;
+wire [0:6] Second_Four;
+wire [0:6] Second_Sign;
+wire [0:6] Student_ID;
+wire [0:6] StudentID_Check;
+
+wire sampler;                             
+
+// assign statements (if any)                          
+CPU i1 (
+// port map - connection between master ports and signals/registers   
+	.A(A),
+	.B(B),
+	.Clock(Clock),
+	.Clock_Check(Clock_Check),
+	.Data_In(Data_In),
+	.Enable_Decoder(Enable_Decoder),
+	.First_Four(First_Four),
+	.First_Sign(First_Sign),
+	.FSM_Reset(FSM_Reset),
+	.Reset_AB(Reset_AB),
+	.Reset_AB_Check(Reset_AB_Check),
+	.Reset_C(Reset_C),
+	.Reset_C_Check(Reset_C_Check),
+	.Reset_FSM_Check(Reset_FSM_Check),
+	.Second_Four(Second_Four),
+	.Second_Sign(Second_Sign),
+	.Student_ID(Student_ID),
+	.StudentID_Check(StudentID_Check)
+);
+// A[ 7 ]
+initial
+begin
+	A[7] = 1'b0;
+	A[7] = #120000 1'b1;
+	A[7] = #80000 1'b0;
+	A[7] = #40000 1'b1;
+	A[7] = #40000 1'b0;
+	A[7] = #120000 1'b1;
+	A[7] = #40000 1'b0;
+	A[7] = #40000 1'b1;
+	A[7] = #80000 1'b0;
+end 
+// A[ 6 ]
+initial
+begin
+	A[6] = 1'b0;
+	A[6] = #120000 1'b1;
+	A[6] = #80000 1'b0;
+	A[6] = #40000 1'b1;
+	A[6] = #40000 1'b0;
+	A[6] = #120000 1'b1;
+	A[6] = #40000 1'b0;
+end 
+// A[ 5 ]
+initial
+begin
+	A[5] = 1'b0;
+	A[5] = #120000 1'b1;
+	A[5] = #80000 1'b0;
+	A[5] = #40000 1'b1;
+	A[5] = #40000 1'b0;
+	A[5] = #120000 1'b1;
+	A[5] = #40000 1'b0;
+	A[5] = #40000 1'b1;
+	A[5] = #80000 1'b0;
+end 
+// A[ 4 ]
+initial
+begin
+	A[4] = 1'b0;
+	A[4] = #120000 1'b1;
+	A[4] = #80000 1'b0;
+	A[4] = #40000 1'b1;
+	A[4] = #40000 1'b0;
+	A[4] = #120000 1'b1;
+	A[4] = #40000 1'b0;
+end 
+// A[ 3 ]
+initial
+begin
+	A[3] = 1'b0;
+	A[3] = #40000 1'b1;
+	A[3] = #40000 1'b0;
+	A[3] = #40000 1'b1;
+	A[3] = #40000 1'b0;
+	A[3] = #40000 1'b1;
+	A[3] = #120000 1'b0;
+	A[3] = #160000 1'b1;
+	A[3] = #120000 1'b0;
+end 
+// A[ 2 ]
+initial
+begin
+	A[2] = 1'b1;
+	A[2] = #40000 1'b0;
+	A[2] = #80000 1'b1;
+	A[2] = #40000 1'b0;
+	A[2] = #40000 1'b1;
+	A[2] = #80000 1'b0;
+	A[2] = #320000 1'b1;
+end 
+// A[ 1 ]
+initial
+begin
+	A[1] = 1'b0;
+	A[1] = #120000 1'b1;
+	A[1] = #40000 1'b0;
+	A[1] = #40000 1'b1;
+	A[1] = #80000 1'b0;
+	A[1] = #40000 1'b1;
+	A[1] = #40000 1'b0;
+	A[1] = #120000 1'b1;
+	A[1] = #80000 1'b0;
+	A[1] = #40000 1'b1;
+end 
+// A[ 0 ]
+initial
+begin
+	A[0] = 1'b0;
+	A[0] = #120000 1'b1;
+	A[0] = #40000 1'b0;
+	A[0] = #40000 1'b1;
+	A[0] = #80000 1'b0;
+	A[0] = #40000 1'b1;
+	A[0] = #80000 1'b0;
+	A[0] = #40000 1'b1;
+	A[0] = #40000 1'b0;
+end 
+// B[ 7 ]
+initial
+begin
+	B[7] = 1'b0;
+	B[7] = #80000 1'b1;
+	B[7] = #40000 1'b0;
+	B[7] = #160000 1'b1;
+	B[7] = #40000 1'b0;
+	B[7] = #40000 1'b1;
+	B[7] = #80000 1'b0;
+	B[7] = #80000 1'b1;
+	B[7] = #40000 1'b0;
+end 
+// B[ 6 ]
+initial
+begin
+	B[6] = 1'b0;
+	B[6] = #80000 1'b1;
+	B[6] = #40000 1'b0;
+	B[6] = #280000 1'b1;
+	B[6] = #40000 1'b0;
+	B[6] = #40000 1'b1;
+	B[6] = #40000 1'b0;
+end 
+// B[ 5 ]
+initial
+begin
+	B[5] = 1'b0;
+	B[5] = #80000 1'b1;
+	B[5] = #40000 1'b0;
+	B[5] = #320000 1'b1;
+	B[5] = #40000 1'b0;
+	B[5] = #40000 1'b1;
+	B[5] = #40000 1'b0;
+end 
+// B[ 4 ]
+initial
+begin
+	B[4] = 1'b0;
+	B[4] = #80000 1'b1;
+	B[4] = #40000 1'b0;
+	B[4] = #240000 1'b1;
+	B[4] = #40000 1'b0;
+	B[4] = #40000 1'b1;
+	B[4] = #80000 1'b0;
+end 
+// B[ 3 ]
+initial
+begin
+	B[3] = 1'b0;
+	B[3] = #80000 1'b1;
+	B[3] = #40000 1'b0;
+	B[3] = #120000 1'b1;
+	B[3] = #80000 1'b0;
+	B[3] = #40000 1'b1;
+	B[3] = #80000 1'b0;
+	B[3] = #80000 1'b1;
+	B[3] = #40000 1'b0;
+end 
+// B[ 2 ]
+initial
+begin
+	B[2] = 1'b0;
+	B[2] = #80000 1'b1;
+	B[2] = #40000 1'b0;
+	B[2] = #120000 1'b1;
+	B[2] = #40000 1'b0;
+	B[2] = #40000 1'b1;
+	B[2] = #40000 1'b0;
+	B[2] = #40000 1'b1;
+	B[2] = #40000 1'b0;
+	B[2] = #40000 1'b1;
+	B[2] = #40000 1'b0;
+	B[2] = #40000 1'b1;
+	B[2] = #40000 1'b0;
+end 
+// B[ 1 ]
+initial
+begin
+	B[1] = 1'b0;
+	B[1] = #40000 1'b1;
+	B[1] = #40000 1'b0;
+	B[1] = #40000 1'b1;
+	B[1] = #40000 1'b0;
+	B[1] = #80000 1'b1;
+	B[1] = #40000 1'b0;
+	B[1] = #40000 1'b1;
+	B[1] = #80000 1'b0;
+	B[1] = #40000 1'b1;
+	B[1] = #40000 1'b0;
+	B[1] = #40000 1'b1;
+	B[1] = #40000 1'b0;
+end 
+// B[ 0 ]
+initial
+begin
+	B[0] = 1'b1;
+	B[0] = #40000 1'b0;
+	B[0] = #80000 1'b1;
+	B[0] = #80000 1'b0;
+	B[0] = #40000 1'b1;
+	B[0] = #40000 1'b0;
+	B[0] = #160000 1'b1;
+	B[0] = #80000 1'b0;
+	B[0] = #80000 1'b1;
+end 
+
+// Clock
+initial
+begin
+	Clock = 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+	Clock = #10000 1'b0;
+	Clock = #10000 1'b1;
+end 
+
+// Data_In
+initial
+begin
+	Data_In = 1'b0;
+	Data_In = #80000 1'b1;
+	Data_In = #20000 1'b0;
+	Data_In = #60000 1'b1;
+	Data_In = #20000 1'b0;
+	Data_In = #60000 1'b1;
+	Data_In = #20000 1'b0;
+	Data_In = #60000 1'b1;
+	Data_In = #20000 1'b0;
+	Data_In = #60000 1'b1;
+	Data_In = #20000 1'b0;
+	Data_In = #60000 1'b1;
+	Data_In = #20000 1'b0;
+	Data_In = #60000 1'b1;
+	Data_In = #20000 1'b0;
+end 
+
+// Enable_Decoder
+initial
+begin
+	Enable_Decoder = 1'b1;
+end 
+
+// Reset_C
+initial
+begin
+	Reset_C = 1'b1;
+	Reset_C = #30000 1'b0;
+end 
+
+// FSM_Reset
+initial
+begin
+	FSM_Reset = 1'b0;
+end 
+
+CPU_vlg_sample_tst tb_sample (
+	.A(A),
+	.B(B),
+	.Clock(Clock),
+	.Data_In(Data_In),
+	.Enable_Decoder(Enable_Decoder),
+	.FSM_Reset(FSM_Reset),
+	.Reset_AB(Reset_AB),
+	.Reset_C(Reset_C),
+	.sampler_tx(sampler)
+);
+
+CPU_vlg_check_tst tb_out(
+	.Clock_Check(Clock_Check),
+	.First_Four(First_Four),
+	.First_Sign(First_Sign),
+	.Reset_AB_Check(Reset_AB_Check),
+	.Reset_C_Check(Reset_C_Check),
+	.Reset_FSM_Check(Reset_FSM_Check),
+	.Second_Four(Second_Four),
+	.Second_Sign(Second_Sign),
+	.Student_ID(Student_ID),
+	.StudentID_Check(StudentID_Check),
+	.sampler_rx(sampler)
+);
+endmodule
+
